@@ -96,3 +96,64 @@ df = pd.read_excel("faculty_data.xlsx",engine = "openpyxl")
 df = df[df["emp_code"] != 1008]  #row
 df.to_excel("faculty_data.xlsx",index=False,engine = "openpyxl")
 #--------------------
+import pandas as pd   #create data frame and write to excel file
+file_path = "D:\\Python\\faculty.xlsx"
+data = {
+        'emp_code':[1001,1002,1003],
+        'depy':['CE','CE','CE'],
+        'faculty_post':['AP1','AP2','AP3'],
+        'nick_name':['Eli','Nivi','Rosa'],
+        'position':['Lecture','Lecture','Professor']
+        }
+df = pd.DataFrame(data)
+df.to_excel(file_path,sheet_name='CE',index=False,engine="openpyxl")
+#--------------------
+import pandas as pd   #filter and sort excel data
+df = pd.read_excel("Book2.xlsx",engine = "openpyxl")
+print("Original data")
+print(df.to_string(index=False))
+f_df = df[df["emp_code"] >= 2000]
+print("\n Filtered data")
+print(f_df.to_string(index=False))
+sort_df = df.sort_values(by="nick_name",ascending = True)
+print("\n Sorted data")
+print(sort_df.to_string(index=False))
+#--------------------
+import pandas as pd   #filter and sort excel data
+df = pd.read_excel("Book2.xlsx",sheet_name="CE",engine = "openpyxl")
+glst = df.groupby('position')['emp_code'].mean().reset_index()
+gmlst = df.groupby('faculty_name')['emp_code'].mean().reset_index()
+print(f'Group by faculty name \n')
+print(gmlst.to_string(index=False))
+print(glst)
+gc = df['position'].value_counts()
+for positions,count in gc.items():
+    print(f"Faculty {positions} : {count} number")
+#--------------------
+import pandas as pd   #using fillna, dropna, interpolate
+df = pd.read_excel("Book2.xlsx",sheet_name="CE",engine = "openpyxl")
+print(df)
+df_fill = df.fillna({"emp_code":0,"dept":"Unknown","position":"AP"})
+df_drop = df.dropna()
+df_drop["dept"]
+df["emp_code"] = df["emp_code"].interpolate
+#--------------------
+import pandas as pd   #using query
+df = pd.read_excel("Book2.xlsx",sheet_name="CE",engine = "openpyxl")
+df_ap4 = df.query('faculty_name == "AP4" and position == "AP"')
+print('\n',df_ap4.to_string(index=False))
+df_me = df.query("dept == 'ME'")
+print('ME faculty \n',df_me.to_string(index=False))
+df_me_lst = df.query("emp_code > 2000")[["dept","nick_name","position"]]
+print('ME faculty \n',df_me_lst.to_string(index=False))
+#--------------------
+import pandas as pd   #using eval()
+df = pd.read_excel("Book3.xlsx",sheet_name="CE",engine = "openpyxl")
+print('Original \n',df.to_string(index=False))
+df.eval("Total=Mal+Maths+Physics+Chem+Eng",inplace=True)
+print('Total \n',df.to_string(index=False))
+df.eval("Average=Total/5",inplace=True)
+print('Average \n',df.to_string(index=False))
+df_hon = df.eval("Average > 66")
+print('Honors \n',df[df_hon].to_string(index=False))
+#--------------------==--------------------------------

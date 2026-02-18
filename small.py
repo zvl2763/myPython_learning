@@ -1,9 +1,10 @@
-import pandas as pd   #adding data frames and writing to excel file
-df = pd.read_excel("Book2.xlsx",sheet_name= 'CE', engine = "openpyxl")
-new_rows = pd.DataFrame([{'emp_code':2007,'dept':'ME','faculty_name':'AP4','nick_name':'Ezri','position':'AP'},
-                         {'emp_code':2008,'dept':'ME','faculty_name':'AP5','nick_name':'Ezer','position':'AP'},
-                         {'emp_code':2009,'dept':'ME','faculty_name':'AP6','nick_name':'Zadie','position':'AP'},
-                        ])
-df = pd.concat([df,new_rows],ignore_index=True)
-print(df.head(12))
-df.to_excel("Book2.xlsx",sheet_name='CE', index=False, engine="openpyxl")
+import pandas as pd   #using eval()
+df = pd.read_excel("Book3.xlsx",sheet_name="CE",engine = "openpyxl")
+print('Original \n',df.to_string(index=False))
+df.eval("Total=Mal+Maths+Physics+Chem+Eng",inplace=True)
+print('Total \n',df.to_string(index=False))
+df.eval("Average=Total/5",inplace=True)
+print('Average \n',df.to_string(index=False))
+df_hon = df.eval("Average > 66")
+print('Honors \n',df[df_hon].to_string(index=False))
+
